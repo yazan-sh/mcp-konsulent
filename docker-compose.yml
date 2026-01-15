@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  konsulent-api:
+    build: ./konsulent_api
+    ports:
+      - "8001:8000"
+
+  llm-verktoy-api:
+    build: ./llm_verktøy_api
+    ports:
+      - "8002:8000"
+    depends_on:
+      - konsulent-api
